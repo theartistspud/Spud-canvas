@@ -445,6 +445,15 @@ button.hire-send { border: 0; cursor: pointer; }
 .cs-wins { list-style: none; padding: 0 !important; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px !important; }
 .cs-wins li { max-width: none; padding: 18px; border-radius: 12px; background: var(--ink); color: var(--paper); font-size: 16px; }
 .cs-wins b { display: block; margin-bottom: 4px; font: 400 40px/1 var(--display); color: #E2FF1E; }
+.pos { text-align: center; }
+.pos-k { margin: 0 0 10px; font: 700 20px/1 var(--mono); letter-spacing: .16em; color: var(--red); }
+.pos-h { margin: 0; font: 400 72px/.92 var(--display); letter-spacing: .01em; color: var(--ink); }
+.ctl { white-space: nowrap; }
+#home .sm { display: none; }
+@media (max-width: 400px) { .controls .ctl { font-size: 12px; padding: 0 4px; } #home .lg { display: none; } #home .sm { display: inline; } }
+.ctl-hire { background: var(--red); color: #FFFFFF; font-weight: 700; margin-left: 2px; }
+.ctl-hire:hover { background: var(--ink); }
+.pdf-dl { margin-left: 10px; color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 h1.brand { margin: 0; font-weight: 400; line-height: 1.2; }
 .nojs { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; gap: 12px; padding: 24px; text-align: center; background: var(--paper); color: var(--ink); }
@@ -467,6 +476,10 @@ h1.brand { margin: 0; font-weight: 400; line-height: 1.2; }
 <div id="viewport" aria-label="Portfolio canvas. Drag to move, scroll or pinch to zoom.">
   <div id="world" class="board">
 
+    <div class="abs pos" style="left:-440px; top:-560px; width:880px;">
+      <p class="pos-k">SPUD · ILLUSTRATOR &amp; CREATIVE DIRECTOR</p>
+      <h2 class="pos-h">A solution to your<br>creative problems</h2>
+    </div>
     <video class="abs header-loop" style="left:-440px; top:-360px;" src="header.mp4" autoplay muted loop playsinline preload="auto" aria-label="Animated illustration: a DJ deck with a spinning record"></video>
     <p class="abs start" aria-hidden="true">START HERE</p>
 
@@ -502,7 +515,7 @@ h1.brand { margin: 0; font-weight: 400; line-height: 1.2; }
       <button class="resume" id="resumeBtn" type="button" aria-label="Open resume full size">
         <img id="resumeImg" src="resume-t.webp?v=2" data-hi="resume-full.webp?v=2" decoding="async" alt="Spud's illustrated resume: creative director at CETS 2024 to 2026, freelance illustrator since 2016, expertise and contact details." draggable="false">
       </button>
-      <p class="tap">tap to read it properly →</p>
+      <p class="tap">tap to read it properly → <a class="pdf-dl" href="spud-resume-2026.pdf" target="_blank" rel="noopener">download PDF ↓</a></p>
     </div>
 
     <div class="abs sticky yellow" style="left:-590px; top:950px; --r:-4deg;" aria-label="Contact and socials">
@@ -887,16 +900,17 @@ h1.brand { margin: 0; font-weight: 400; line-height: 1.2; }
   <button class="ctl" id="zoomOut" type="button" aria-label="Zoom out">−</button>
   <button class="ctl" id="zoomLabel" type="button" aria-label="Reset zoom to 100%">100%</button>
   <button class="ctl" id="zoomIn" type="button" aria-label="Zoom in">+</button>
-  <button class="ctl" id="home" type="button">Start here</button>
+  <button class="ctl" id="home" type="button"><span class="lg">Start here</span><span class="sm">Home</span></button>
+  <button class="ctl homeonly go-cat" data-cat="cd" type="button">Creative</button>
   <button class="ctl homeonly go-cat" data-cat="artsy" type="button">Artsy</button>
   <button class="ctl homeonly go-cat" data-cat="design" type="button">Design</button>
-  <button class="ctl homeonly go-cat" data-cat="cd" type="button">Creative</button>
   <button class="ctl homeonly go-cat" data-cat="video" type="button">Video</button>
   <button class="ctl workonly" id="toHome" type="button" hidden>&larr; Home</button>
   <button class="ctl workonly cat-btn" data-jump="cd" type="button" hidden>Creative</button>
   <button class="ctl workonly cat-btn" data-jump="artsy" type="button" hidden>Artsy</button>
   <button class="ctl workonly cat-btn" data-jump="design" type="button" hidden>Design</button>
   <button class="ctl workonly cat-btn" data-jump="video" type="button" hidden>Video</button>
+  <button class="ctl ctl-hire hire-open" type="button" aria-haspopup="dialog">Hire me</button>
 </div>
 
 <div class="cs" id="cs-launch" hidden role="dialog" aria-modal="true" aria-labelledby="cs-launch-h">
@@ -1260,7 +1274,7 @@ h1.brand { margin: 0; font-weight: 400; line-height: 1.2; }
   const MIN = 0.15, MAX = 6;
   let s = { x: 0, y: 0, k: 1 };
 
-  const HOME_BOX = { x0: -1600, x1: 1730, y0: -360, y1: 1260 };
+  const HOME_BOX = { x0: -1600, x1: 1730, y0: -580, y1: 1260 };
   const minK = () => mode !== "home" ? MIN : Math.min(vp.clientWidth / (HOME_BOX.x1 - HOME_BOX.x0 + 400), vp.clientHeight / (HOME_BOX.y1 - HOME_BOX.y0 + 400));
   function clampHome() {
     if (mode !== "home") return;
@@ -1313,7 +1327,7 @@ h1.brand { margin: 0; font-weight: 400; line-height: 1.2; }
     const wx = (cx - s.x) / s.k, wy = (cy - s.y) / s.k;
     s.k = k; s.x = cx - wx * k; s.y = cy - wy * k; apply();
   }
-  const HUB = { x0: -470, x1: 470, y0: -390, y1: 380 };
+  const HUB = { x0: -470, x1: 470, y0: -580, y1: 380 };
   const CATS = { pd: { x0: -8935, x1: -5205, y0: 110, y1: 1900 }, cd: { x0: -5100, x1: -1900, y0: -60, y1: 1780 }, artsy: { x0: 330, x1: 2450, y0: -60, y1: 1300 }, design: { x0: 5130, x1: 7870, y0: -60, y1: 1500 }, video: { x0: 8160, x1: 11880, y0: -60, y1: 1340 } };
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   function fitTarget(B, maxK) {
@@ -1382,7 +1396,7 @@ h1.brand { margin: 0; font-weight: 400; line-height: 1.2; }
   let last = null, pinch = null, moved = 0, downTarget = null;
   vp.addEventListener("pointerdown", e => {
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    if (e.target.closest && e.target.closest(".sticky a, .sticky .copy, .ipod-screen, .ipod-wheel, .flow-pop.open, .vid-wrap, .ui-visit, .proj-jump, .hire-btn, .cs-open")) return;
+    if (e.target.closest && e.target.closest(".sticky a, .sticky .copy, .ipod-screen, .ipod-wheel, .flow-pop.open, .vid-wrap, .ui-visit, .proj-jump, .hire-btn, .cs-open, .pdf-dl")) return;
     vp.setPointerCapture(e.pointerId);
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pts.size === 1) { last = { x: e.clientX, y: e.clientY }; moved = 0; downTarget = e.target; }
@@ -1517,8 +1531,9 @@ h1.brand { margin: 0; font-weight: 400; line-height: 1.2; }
     }
   });
   function hOpen() { hPath = null; hAns = []; hEmail.value = ""; hMsg.value = ""; hire.hidden = false; hRender(); }
-  function hClose() { hire.hidden = true; hireBtn.focus(); }
-  hireBtn.addEventListener("click", hOpen);
+  function hClose() { hire.hidden = true; hOpener.focus(); }
+  let hOpener = hireBtn;
+  [hireBtn, ...document.querySelectorAll(".hire-open")].forEach(b => b.addEventListener("click", () => { hOpener = b; hOpen(); }));
   document.getElementById("hireClose").onclick = hClose;
   hBack.onclick = () => { hAns.pop(); if (hAns.length === 0) hPath = null; hRender(); };
   hire.addEventListener("click", e => { if (e.target === hire) hClose(); });
